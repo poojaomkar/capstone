@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}SurakshaSathi - Family page{% endblock %}
+{% block bodyclass %}guardian{% endblock %}
+{% block body %}
+<header class="top">
+  <a class="brand" href="/" aria-label="SurakshaSathi">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M16 2 4 7v8c0 7.500 5 13.500 12 15 7-1.500 12-7.500 12-15V7z" fill="currentColor"/><path d="m10 16 4.500 4.500L22 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="brand-name">SurakshaSathi</span>
+  </a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+    <button type="button" class="lang-btn" data-lang="mr" aria-pressed="false" lang="mr">मराठी</button>
+  </div>
+</header>
+
+<main id="main" class="wide">
+  <section id="g-login" class="panel">
+    <h1 data-i18n="g.title">Family page</h1>
+    <p class="lead" data-i18n="g.lead">Enter the family code your parent or grandparent gave you.</p>
+    <label class="field-label" for="g-code" data-i18n="g.code">Family code</label>
+    <input id="g-code" class="code-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-2345">
+    <p id="g-err" class="error" role="alert" hidden></p>
+    <button type="button" id="g-open" class="big-action"><span data-i18n="g.open">Open</span></button>
+    <p class="back"><a href="/" data-i18n="g.back">Back to the app</a></p>
+  </section>
+
+  <section id="g-dash" hidden>
+    <div class="g-head">
+      <div>
+        <h1 id="g-hello"></h1>
+        <p class="muted" id="g-since"></p>
+      </div>
+      <button type="button" id="g-refresh" class="btn" data-i18n="g.refresh">Refresh</button>
+    </div>
+
+    <dl class="ledger" aria-label="Totals">
+      <div class="lg lvl-scam"><dt data-i18n="g.scam">Dangerous</dt><dd id="t-scam">0</dd></div>
+      <div class="lg lvl-doubtful"><dt data-i18n="g.doubtful">Doubtful</dt><dd id="t-doubtful">0</dd></div>
+      <div class="lg lvl-safe"><dt data-i18n="g.safe">Safe</dt><dd id="t-safe">0</dd></div>
+    </dl>
+
+    <section class="g-block" aria-labelledby="h-chart">
+      <h2 id="h-chart" data-i18n="g.last14">Last 14 days</h2>
+      <div id="chart" class="chart"></div>
+      <ul id="legend" class="legend"></ul>
+    </section>
+
+    <section class="g-block" id="top-block" hidden>
+      <h2 data-i18n="g.top">Most common scam types</h2>
+      <ul id="top-list" class="toplist"></ul>
+    </section>
+
+    <section class="g-block" aria-labelledby="h-recent">
+      <h2 id="h-recent" data-i18n="g.recent">Recent checks</h2>
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" class="chip" data-level="" aria-pressed="true" data-i18n="g.all">All</button>
+        <button type="button" class="chip" data-level="scam" aria-pressed="false" data-i18n="g.scam">Dangerous</button>
+        <button type="button" class="chip" data-level="doubtful" aria-pressed="false" data-i18n="g.doubtful">Doubtful</button>
+        <button type="button" class="chip" data-level="safe" aria-pressed="false" data-i18n="g.safe">Safe</button>
+      </div>
+      <ul id="checks" class="checklist"></ul>
+      <p id="empty" class="muted" hidden></p>
+    </section>
+
+    <section class="g-block" aria-labelledby="h-alerts">
+      <h2 id="h-alerts" data-i18n="g.alerts">Alerts sent to you</h2>
+      <ul id="alerts" class="alertlist"></ul>
+      <p id="no-alerts" class="muted" data-i18n="g.noalerts" hidden>No alerts yet.</p>
+    </section>
+
+    <aside class="g-block tips">
+      <h2 data-i18n="g.tips.title">If you see a dangerous alert</h2>
+      <ul>
+        <li data-i18n="g.tips.1"></li><li data-i18n="g.tips.2"></li><li data-i18n="g.tips.3"></li>
+      </ul>
+      <p><a class="helpline-num small" href="tel:1930">1930</a> <span class="muted">cybercrime.gov.in</span></p>
+    </aside>
+    <p class="muted updated" id="g-updated"></p>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+<script src="{{ url_for('static', filename='js/guardian.js') }}"></script>
+{% endblock %}

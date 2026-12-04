@@ -1,0 +1,161 @@
+{
+  "best_model": "Naive Bayes",
+  "n_train": 1792,
+  "n_test": 560,
+  "test_metrics": {
+    "Naive Bayes": {
+      "accuracy": 0.9571428571428572,
+      "precision": 0.9637681159420289,
+      "recall": 0.95,
+      "f1": 0.9568345323741008
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9375,
+      "precision": 0.9069767441860465,
+      "recall": 0.975,
+      "f1": 0.9397590361445783
+    },
+    "Random Forest": {
+      "accuracy": 0.9482142857142857,
+      "precision": 0.9498207885304659,
+      "recall": 0.9464285714285714,
+      "f1": 0.9481216457960644
+    }
+  },
+  "per_language_accuracy": {
+    "en": {
+      "n": 224,
+      "accuracy": 1.0
+    },
+    "hi": {
+      "n": 112,
+      "accuracy": 0.7946428571428571
+    },
+    "hinglish": {
+      "n": 112,
+      "accuracy": 0.9910714285714286
+    },
+    "mr": {
+      "n": 112,
+      "accuracy": 1.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      270,
+      10
+    ],
+    [
+      14,
+      266
+    ]
+  ],
+  "note": "Synthetic, template-based dataset; test split is template-disjoint. Replace/augment with real labelled data for the final report.",
+  "sample_errors": [
+    {
+      "text": "Please note: Aapke account mein Rs 500,000 bheje gaye hain. Paisalene ke liye request accept karein aur apna UPI PIN daalein.",
+      "label": 1,
+      "pred": 0,
+      "category": "upi_collect",
+      "language": "hinglish"
+    },
+    {
+      "text": "Madam, आपके  खाते  में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते refund93@ybl में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे। Regards",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "Fwd: आपके खाते में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते refund43@oksbi में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे।",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "FWD: आपके खाते में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते amit17@ybl में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे।",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "Fwd: आपके खाते में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते rahul53@ibl में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे। Thank you",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "FYI आपके खाते में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते rahul84@ibl में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे। !!",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "Please note: आपके खाते में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते sunita96@ibl में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे।",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "Important! आपके खाते में संदग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते help31@okaxis में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे। !!",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "Sir, आपके  खाते  में ंदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते vikram56@oksbi में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे। Regards",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "आपके खाते में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते sunta58@ibl में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे।",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "FYI आपके  खाते  में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते sunita79@ibl में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे। 📢",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "Fwd: आपके खाते में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते vikram14@okaxis में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे।",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "Fwd: आपके खाते में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खात amit63@ybl में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे। 📢",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "आपके खाते में संदिग्ध लॉगिन दिखा है। अपनी जमा राशि सुरक्षित खाते vikram38@ibl में ट्रांसफर करें, हमारे अधिकारी आपका मार्गदर्शन करेंगे। ⚠️",
+      "label": 1,
+      "pred": 0,
+      "category": "fake_customer_care",
+      "language": "hi"
+    },
+    {
+      "text": "Important! बेटा, मैंने तुम्हारे खाते में Rs 9,800 भेज दिए हैं Jio बिल के लिए। एक बार देख लेना और शाम को फ़ोन करना। ⚠️",
+      "label": 0,
+      "pred": 1,
+      "category": "family_money",
+      "language": "hi"
+    }
+  ]
+}

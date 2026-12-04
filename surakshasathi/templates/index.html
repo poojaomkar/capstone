@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}SurakshaSathi - Is this safe?{% endblock %}
+{% block bodyclass %}senior{% endblock %}
+{% block body %}
+<header class="top">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M16 2 4 7v8c0 7.500 5 13.500 12 15 7-1.500 12-7.500 12-15V7z" fill="currentColor"/><path d="m10 16 4.500 4.500L22 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="brand-name">SurakshaSathi</span>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+    <button type="button" class="lang-btn" data-lang="mr" aria-pressed="false" lang="mr">मराठी</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================================================ CHECK -->
+  <section id="tab-check" class="panel" aria-labelledby="h-check">
+    <h1 id="h-check" data-i18n="check.title">Got a message you are unsure about?</h1>
+    <p class="lead" data-i18n="check.lead">Paste it here. We will tell you if it is a scam, and why.</p>
+
+    <label class="field-label" for="msg" data-i18n="check.label">The message</label>
+    <div class="msg-wrap">
+      <textarea id="msg" rows="7" maxlength="5000" data-i18n-ph="check.placeholder" placeholder="Paste the SMS, WhatsApp or email text here"></textarea>
+      <div class="msg-tools">
+        <button type="button" id="btn-mic" class="tool" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.900V22h2v-3.100A7 7 0 0 0 19 12z" fill="currentColor"/></svg>
+          <span data-i18n="check.speak">Speak it</span>
+        </button>
+        <button type="button" id="btn-paste" class="tool">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 3h-4.200A3 3 0 0 0 12 1a3 3 0 0 0-2.800 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 16H5V5h2v3h10V5h2z" fill="currentColor"/></svg>
+          <span data-i18n="check.paste">Paste</span>
+        </button>
+        <button type="button" id="btn-clear" class="tool">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M18.300 5.700 12 12l6.300 6.300-1.400 1.400L10.600 13.400 4.300 19.700 2.900 18.300 9.200 12 2.900 5.700l1.400-1.400 6.300 6.300 6.300-6.300z" fill="currentColor"/></svg>
+          <span data-i18n="check.clear">Clear</span>
+        </button>
+      </div>
+    </div>
+    <p id="mic-note" class="note" role="status" hidden></p>
+
+    <button type="button" id="btn-check" class="big-action">
+      <span data-i18n="check.go">Is this safe?</span>
+    </button>
+
+    <details class="examples">
+      <summary data-i18n="check.try">Try an example</summary>
+      <div class="example-list" id="examples"></div>
+    </details>
+
+    <div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div>
+  </section>
+
+  <!-- ========================================================= LOOKUP -->
+  <section id="tab-lookup" class="panel" aria-labelledby="h-lookup" hidden>
+    <h1 id="h-lookup" data-i18n="lookup.title">Check a number, UPI ID or link</h1>
+    <p class="lead" data-i18n="lookup.lead">Someone called or sent you something? Type it here before you reply or pay.</p>
+    <label class="field-label" for="lookup-input" data-i18n="lookup.label">Phone number, UPI ID or web link</label>
+    <input id="lookup-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="9876543210   /   name@okaxis   /   www.example.com">
+    <button type="button" id="btn-lookup" class="big-action alt"><span data-i18n="lookup.go">Check this</span></button>
+    <div id="lookup-result" class="result" tabindex="-1" aria-live="polite" hidden></div>
+  </section>
+
+  <!-- ============================================================ LEARN -->
+  <section id="tab-learn" class="panel" aria-labelledby="h-learn" hidden>
+    <h1 id="h-learn" data-i18n="learn.title">Scams to watch out for</h1>
+    <p class="lead" data-i18n="learn.lead">Short and simple. Read one a day.</p>
+    <div id="cards" class="cards"></div>
+    <aside class="helpline">
+      <p class="helpline-q" data-i18n="learn.lost">Already lost money or shared details?</p>
+      <a class="helpline-num" href="tel:1930">1930</a>
+      <p class="helpline-sub" data-i18n="learn.lost2">Call the cybercrime helpline right now, then report at cybercrime.gov.in</p>
+    </aside>
+  </section>
+
+  <!-- ============================================================ FAMILY -->
+  <section id="tab-family" class="panel" aria-labelledby="h-family" hidden>
+    <h1 id="h-family" data-i18n="family.title">Tell a family member</h1>
+    <p class="lead" data-i18n="family.lead">If a message looks dangerous, we can alert someone you trust so they can help you.</p>
+
+    <div id="family-form">
+      <label class="field-label" for="f-name" data-i18n="family.yourname">Your name</label>
+      <input id="f-name" type="text" autocomplete="name" maxlength="60">
+      <label class="field-label" for="f-gname" data-i18n="family.gname">Family member's name</label>
+      <input id="f-gname" type="text" maxlength="60">
+      <label class="field-label" for="f-gphone" data-i18n="family.gphone">Their mobile number</label>
+      <input id="f-gphone" type="tel" inputmode="tel" maxlength="16">
+      <label class="field-label" for="f-gemail" data-i18n="family.gemail">Their email (optional)</label>
+      <input id="f-gemail" type="email" maxlength="120">
+      <p id="family-err" class="error" role="alert" hidden></p>
+      <button type="button" id="btn-family" class="big-action"><span data-i18n="family.save">Save and connect</span></button>
+    </div>
+
+    <div id="family-done" hidden>
+      <div class="done-card">
+        <p class="done-title" data-i18n="family.done">Connected. Alerts will go to your family member.</p>
+        <p data-i18n="family.codeintro">Give them this family code. They use it on the Family page to see your checks.</p>
+        <p class="code" id="pair-code" aria-label="Family code">----</p>
+        <a class="link-btn" href="/guardian" data-i18n="family.open">Open the family page</a>
+        <button type="button" id="btn-family-reset" class="text-btn" data-i18n="family.change">Use a different family member</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <button type="button" class="tab" data-tab="check" aria-current="page">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.400 9.700 8 11 4.600-1.300 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.500 12 2.500 2.500 4.500-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span data-i18n="tab.check">Check</span>
+  </button>
+  <button type="button" class="tab" data-tab="lookup">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.500 15.500 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span data-i18n="tab.lookup">Number / link</span>
+  </button>
+  <button type="button" class="tab" data-tab="learn">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z M4 21V5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 7h6M8 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span data-i18n="tab.learn">Learn</span>
+  </button>
+  <button type="button" class="tab" data-tab="family">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="9" cy="8" r="3.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.500 20c.5-3.500 3-5.500 6.500-5.500s6 2 6.500 5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17.500" cy="9" r="2.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 14.500c2.500 0 4.200 1.500 4.600 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span data-i18n="tab.family">Family</span>
+  </button>
+</nav>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
